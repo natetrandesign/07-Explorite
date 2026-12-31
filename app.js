@@ -167,7 +167,7 @@ function screenDiscover() {
   $app.innerHTML = masthead() + `
     <div class="chips">${CATS.map(c => `<button class="chip ${S.category === c ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('')}</div>
     ${coverHtml}
-    <div class="index-head"><span class="kicker dark">The index — ${esc(S.city)}</span><span class="kicker">${rest.length} vetted</span></div>
+    <div class="index-head"><span class="kicker dark">The index — ${esc(S.city)}</span><span class="kicker">${rest.length} sample listings</span></div>
     ${rest.map((e, i) => `
       <button class="index-row fade-in" data-go="/x/${e.slug}">
         <span class="index-num">${String(i + 1).padStart(2, '0')}</span>
@@ -176,11 +176,11 @@ function screenDiscover() {
           <h3>${esc(e.title)}</h3>
           <div class="tag">${esc(e.tagline)}</div>
           <div class="meta-mono"><b>${money(e.price_cents)}</b> · ${durFmt(e.duration_min)} · ★ ${e.rating} (${e.review_count})</div>
-          <span class="trust-chip">Vetted in person</span>
+          <span class="trust-chip">Sample listing</span>
         </span>
       </button>`).join('')}
     <div style="padding:26px 20px 10px;text-align:center">
-      <span class="kicker">Every page above was walked, eaten or rowed by a real person first.</span>
+      <span class="kicker">Explorite is a prototype. Listings, hosts and reviews are samples.</span>
     </div>
   ` + tabbar('discover');
   bindMasthead();
@@ -208,7 +208,7 @@ async function screenDetail(slug) {
       <button class="back-float" data-back>← Index</button>
       <button class="save-float ${S.saves.has(e.id) ? 'saved' : ''}" data-save aria-label="Save">${S.saves.has(e.id) ? '♥' : '♡'}</button>
     </div>
-    <div class="photo-credit"><span>${esc(e.city)}, ${esc(e.country)}</span><span>${esc(e.vetted_by || 'Field-checked')}</span></div>
+    <div class="photo-credit"><span>${esc(e.city)}, ${esc(e.country)}</span><span>Sample listing</span></div>
     <div class="detail-head">
       <span class="kicker dark">${esc(e.category)} · ${esc(e.city)} desk</span>
       <h1 class="display">${esc(e.title)}</h1>
@@ -223,10 +223,10 @@ async function screenDetail(slug) {
     </div>
 
     <div class="fieldnote">
-      <span class="stamp">Vetted</span>
+      <span class="stamp">Sample</span>
       <h4>Why you can trust this</h4>
       <p>${esc(e.vet_note)}</p>
-      <div class="vetline">✓ ${esc(e.vetted_by)}</div>
+      <div class="vetline">Placeholder vetting note</div>
     </div>
 
     <div class="detail-section">
@@ -261,7 +261,7 @@ async function screenDetail(slug) {
     </div>
 
     <div class="detail-section" id="reviews-block">
-      <span class="kicker dark">From verified guests</span>
+      <span class="kicker dark">Reviews</span>
       <div id="reviews-inner"><div class="skel" style="height:110px;margin-top:14px"></div></div>
       <button class="btn-ghost" data-write-review style="margin-bottom:8px">Write a review</button>
     </div>
@@ -308,7 +308,9 @@ async function screenDetail(slug) {
   const { data: reviews } = await sb.from('explorite_reviews').select('*').eq('experience_id', e.id).order('created_at', { ascending: false }).limit(30);
   const inner = document.getElementById('reviews-inner');
   if (!inner) return;
-  const verified = (reviews || []).filter(r => r.verified);
+  // Seeded reviews have no account behind them, so they are never shown as verified.
+  const isSample = r => !r.user_id;
+  const verified = (reviews || []).filter(r => r.verified && !isSample(r));
   const pull = verified.slice().sort((a, b) => b.body.length - a.body.length)[0];
   inner.innerHTML = `
     ${pull ? `<div class="digest">
@@ -319,7 +321,7 @@ async function screenDetail(slug) {
     ${(reviews || []).map(r => `
       <div class="review">
         <div class="review-head"><span class="who">${esc(r.author)}</span><span class="stars">${stars(r.rating)}</span></div>
-        ${r.verified ? '<span class="vbadge">Verified booking</span>' : ''}
+        ${isSample(r) ? '<span class="kicker">Sample review</span>' : r.verified ? '<span class="vbadge">Verified booking</span>' : ''}
         <p>${esc(r.body)}</p>
         <time>${ago(r.created_at)}</time>
       </div>`).join('') || '<p style="padding:14px 0;color:var(--ink-soft)">No reviews yet. Be the first voice on this page.</p>'}
@@ -380,7 +382,7 @@ function openBookingSheet(e) {
     </div>
     <div class="totalrow"><span class="kicker dark">Total</span><span class="v" id="total-v">${money(e.price_cents * 2)}</span></div>
     <button class="btn-primary wide" data-confirm>Confirm reservation</button>
-    <p style="text-align:center;margin-top:10px"><span class="kicker">✓ ${esc(e.cancellation)}</span></p>
+    <p style="text-align:center;margin-top:10px"><span class="kicker">Prototype. No real booking or charge.</span></p>
   `);
 
   const refresh = () => {
@@ -849,7 +851,7 @@ async function screenTrip(id) {
       ${e && e.hero_img ? `<img class="stop-thumb" src="${e.hero_img.replace('w=1600', 'w=300')}" alt=""/>` : ''}
       <div class="stop-main">
         <div class="stop-title">${it.start_time ? `<span class="stop-time">${esc(it.start_time)}</span>` : ''}${esc(it.title)}</div>
-        <div class="stop-meta">${[e ? durFmt(e.duration_min) : '', it.cost_cents ? money(it.cost_cents) : '', e ? 'vetted page' : (it.lat != null ? 'pinned' : '')].filter(Boolean).join(' · ')}</div>
+        <div class="stop-meta">${[e ? durFmt(e.duration_min) : '', it.cost_cents ? money(it.cost_cents) : '', e ? 'sample page' : (it.lat != null ? 'pinned' : '')].filter(Boolean).join(' · ')}</div>
         ${it.note ? `<div class="stop-note">${esc(it.note)}</div>` : ''}
       </div>
       <div class="stop-ctl"><button data-up="${it.id}" aria-label="Move up">↑</button><button data-dn="${it.id}" aria-label="Move down">↓</button></div>
@@ -1108,7 +1110,7 @@ function openStopSheet(t, dayIndex, existingExp, onDone) {
     if (mode === 'journal') {
       const pool = S.experiences.filter(e => e.city === t.city)
         .sort((a, b2) => (S.saves.has(b2.id) ? 1 : 0) - (S.saves.has(a.id) ? 1 : 0));
-      body.innerHTML = `<span class="kicker">Vetted pages from the ${esc(t.city)} desk. Dog-eared first.</span>` +
+      body.innerHTML = `<span class="kicker">Sample pages for ${esc(t.city)}. Dog-eared first.</span>` +
         pool.map(e => `<button class="pick-row" data-exp="${e.id}">
           <img src="${e.hero_img.replace('w=1600', 'w=300')}" alt=""/>
           <div><h5>${esc(e.title)}${S.saves.has(e.id) ? ' <span style="color:var(--accent)">♥</span>' : ''}</h5>
@@ -1467,7 +1469,7 @@ async function screenTripShare(token) {
     </div>
     <div class="empty" style="margin-top:30px">
       <h4>Made in the field journal</h4>
-      <p>Every stop with a number was vetted by a person who went. Plans, crew votes and pages live in Explorite.</p>
+      <p>Journal listings are samples. Plans, crew votes and pages live in Explorite.</p>
       <button class="btn-primary" data-go="/">Open Explorite</button>
     </div>
     <div style="height:40px"></div>`;
