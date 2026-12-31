@@ -166,10 +166,9 @@ a { color: inherit; }
 .trust-chip {
   display: inline-flex; align-items: center; gap: 5px;
   font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--verified); border: 1px solid currentColor;
+  color: var(--ink-soft); border: 1px solid currentColor;
   padding: 3px 7px; margin-top: 8px;
 }
-.trust-chip::before { content: "✓"; font-weight: 700; }
 
 /* ---------- detail ---------- */
 .detail-hero { position: relative; }
@@ -215,20 +214,20 @@ a { color: inherit; }
 .fieldnote {
   margin: 22px var(--pad) 0;
   background: var(--paper-raise);
-  border: 1.5px solid var(--verified);
+  border: 1.5px solid var(--ink-soft);
   padding: 16px 16px 15px;
   position: relative;
 }
 .fieldnote .stamp {
   position: absolute; top: -12px; right: 12px;
-  background: var(--verified); color: #F2F7F1;
+  background: var(--ink-soft); color: #F2F7F1;
   font-family: var(--mono); font-size: 9.5px; font-weight: 600;
   letter-spacing: 0.12em; text-transform: uppercase;
   padding: 5px 10px; transform: rotate(2deg);
 }
 .fieldnote h4 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 17px; margin-bottom: 7px; }
 .fieldnote p { font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
-.fieldnote .vetline { font-family: var(--mono); font-size: 10.5px; color: var(--verified); margin-top: 10px; letter-spacing: 0.04em; }
+.fieldnote .vetline { font-family: var(--mono); font-size: 10.5px; color: var(--ink-soft); margin-top: 10px; letter-spacing: 0.04em; }
 
 .detail-section { padding: 26px var(--pad) 0; }
 .detail-section > .kicker { display: block; padding-bottom: 10px; border-bottom: 1px solid var(--hairline-dark); margin-bottom: 4px; }

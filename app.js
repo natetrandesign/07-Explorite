@@ -224,7 +224,7 @@ async function screenDetail(slug) {
 
     <div class="fieldnote">
       <span class="stamp">Sample</span>
-      <h4>Why you can trust this</h4>
+      <h4>Example vetting note</h4>
       <p>${esc(e.vet_note)}</p>
       <div class="vetline">Placeholder vetting note</div>
     </div>
