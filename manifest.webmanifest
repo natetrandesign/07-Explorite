@@ -1,7 +1,7 @@
 {
   "name": "Explorite — Field Journal",
   "short_name": "Explorite",
-  "description": "Vetted local experiences. Booked in minutes. Crews coordinated without the group-chat spiral.",
+  "description": "A travel planning prototype with sample listings. Crews coordinated without the group-chat spiral.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F6F3EC",

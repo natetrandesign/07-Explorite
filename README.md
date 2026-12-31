@@ -7,8 +7,8 @@ and now plans the whole trip — one trip, one document.
 
 ## What it is
 
-Explorite is a vetted field journal of local experiences across Florence, Kyoto and Mexico City.
-Every listing was "walked, eaten or rowed" before earning a page. The product answers the two
+Explorite is a prototype field journal of local experiences across Florence, Kyoto and Mexico City.
+The listings, hosts, vetting notes and seeded reviews are sample data. The product answers the two
 problems the original research surfaced:
 
 1. **Trust** — travelers can't tell a great local pick from a tourist trap.
@@ -28,13 +28,13 @@ translates each into the Field Journal language:
 6. **Collaboration is one link** — a share token renders a read-only "press copy" with map, no account needed (same pattern as crew-plan voting).
 7. **Money and logistics live inside the plan** — "the ledger" (budget bar, expenses, per-person split, bookings auto-counted) and a packing "kit list". Confirmed bookings auto-file into their day as fixed points.
 
-Stops come from three sources: vetted journal pages, your own stops (geocoded via Nominatim),
+Stops come from three sources: journal pages, your own stops (geocoded via Nominatim),
 or plain notes. Booked reservations are facts; planned stops are drafts.
 
 ## Real functionality (Supabase)
 
 - **Auth** — email/password accounts; browsing never requires one (research: don't gate the feed)
-- **Catalog** — 15 vetted experiences with trust provenance ("vetted by" notes), served from Postgres
+- **Catalog** — 15 sample experiences with placeholder vetting notes, served from Postgres
 - **Reviews** — user-written; the "Verified booking" stamp is computed server-side from real bookings
 - **Bookings** — real reservations with ticket codes, cancellation, upcoming/archive views
 - **Crew plans** — the signature feature: propose 2-4 time windows, share one link, friends vote
@@ -63,4 +63,4 @@ installable). Deployed on Vercel from this repo.
 
 The original research-to-prototype case study lives at
 [natetrandesign.com/explorite.html](https://natetrandesign.com/explorite.html).
-Personas Mindy Cha and Troy Hopper appear in the seeded reviews. They earned it.
+Personas Mindy Cha and Troy Hopper appear in the seeded reviews, which the app labels as samples.
